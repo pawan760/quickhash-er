@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCore ER — Emergency Patient Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── TOP HEADER ──────────────────────────────────────── -->
+  <header>
+    <div class="header-left">
+      <div class="logo-box">
+        <span class="cross">✚</span>
+      </div>
+      <div>
+        <h1>MediCore <span class="er-text">ER</span></h1>
+        <p class="tagline">Emergency Patient Management System</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span class="status-text">SYSTEM ONLINE</span>
+      </div>
+      <div class="header-stats">
+        <div class="stat-item">
+          <div class="stat-val" id="stat-total">0</div>
+          <div class="stat-label">Registered</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-val" id="stat-free">10</div>
+          <div class="stat-label">Available</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-val">10</div>
+          <div class="stat-label">Capacity</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN 3-COLUMN LAYOUT ────────────────────────────── -->
+  <main>
+
+    <!-- LEFT: Register New Patient -->
+    <section class="card" id="add-section">
+      <div class="card-title">
+        <div class="card-icon add-icon">＋</div>
+        <div>
+          <div class="card-heading">Register Patient</div>
+          <div class="card-sub">New emergency admission</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="p-id">Patient ID</label>
+        <input type="number" id="p-id" placeholder="Enter unique patient ID" min="1" />
+      </div>
+
+      <div class="form-group">
+        <label for="p-name">Full Name</label>
+        <input type="text" id="p-name" placeholder="Enter patient full name" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="p-age">Age</label>
+          <input type="number" id="p-age" placeholder="Age" min="0" max="120" />
+        </div>
+        <div class="form-group">
+          <label for="p-cond">Diagnosis</label>
+          <input type="text" id="p-cond" placeholder="e.g. Fracture" />
+        </div>
+      </div>
+
+      <button class="btn btn-add" onclick="addPatient()">
+        ✚ &nbsp; Register &amp; Admit Patient
+      </button>
+
+      <!-- Status message after registration -->
+      <div class="result-box" id="add-result" style="display:none;"></div>
+    </section>
+
+    <!-- MIDDLE: Live Patient Registry -->
+    <section class="card" id="table-section">
+      <div class="card-title">
+        <div class="card-icon registry-icon">⊞</div>
+        <div>
+          <div class="card-heading">Patient Registry</div>
+          <div class="card-sub">Live admission records &nbsp;·&nbsp; 10 wards</div>
+        </div>
+        <span class="live-tag">● LIVE</span>
+      </div>
+
+      <!-- Ward rows are rendered here by script.js -->
+      <div id="table-vis"></div>
+
+      <div class="legend">
+        <span class="dot green"></span> Admitted &nbsp;&nbsp;
+        <span class="dot orange"></span> Processing &nbsp;&nbsp;
+        <span class="dot grey"></span> Occupied
+      </div>
+    </section>
+
+    <!-- RIGHT: Search / Retrieve Patient -->
+    <section class="card" id="search-section">
+      <div class="card-title">
+        <div class="card-icon search-icon">⌕</div>
+        <div>
+          <div class="card-heading">Find Patient</div>
+          <div class="card-sub">Retrieve patient record</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s-id">Patient ID</label>
+        <input type="number" id="s-id" placeholder="Enter patient ID"
+               min="1" onkeydown="if(event.key==='Enter') searchPatient()" />
+      </div>
+
+      <button class="btn btn-search" onclick="searchPatient()">
+        ⌕ &nbsp; Retrieve Patient Record
+      </button>
+
+      <!-- Status message after search -->
+      <div class="result-box" id="search-result" style="display:none;"></div>
+
+      <!-- Patient detail card — appears when patient is found -->
+      <div class="patient-card" id="patient-card" style="display:none;">
+        <div class="pc-top">
+          <span class="pc-id" id="pc-id"></span>
+          <span class="pc-status">● ADMITTED</span>
+        </div>
+        <div class="pc-name" id="pc-name"></div>
+        <div class="pc-details">
+          <div class="pc-field">
+            <div class="pc-label">AGE</div>
+            <div class="pc-val" id="pc-age"></div>
+          </div>
+          <div class="pc-field">
+            <div class="pc-label">DIAGNOSIS</div>
+            <div class="pc-val" id="pc-cond"></div>
+          </div>
+          <div class="pc-field">
+            <div class="pc-label">WARD NO.</div>
+            <div class="pc-val" id="pc-slot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer></footer>
+
+  <!-- script.js loaded last so all elements exist before JS runs -->
+  <script src="script.js"></script>
+
+</body>
+</html>
