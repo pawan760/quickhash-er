@@ -8,12 +8,10 @@
 </head>
 <body>
 
-  <!-- ── TOP HEADER ──────────────────────────────────────── -->
+  <!-- ── HEADER ───────────────────────────────────────────── -->
   <header>
     <div class="header-left">
-      <div class="logo-box">
-        <span class="cross">✚</span>
-      </div>
+      <div class="logo-box">✚</div>
       <div>
         <h1>MediCore <span class="er-text">ER</span></h1>
         <p class="tagline">Emergency Patient Management System</p>
@@ -43,13 +41,13 @@
     </div>
   </header>
 
-  <!-- ── MAIN 3-COLUMN LAYOUT ────────────────────────────── -->
+  <!-- ── MAIN GRID ─────────────────────────────────────────── -->
   <main>
 
-    <!-- LEFT: Register New Patient -->
+    <!-- LEFT: Register Patient -->
     <section class="card" id="add-section">
       <div class="card-title">
-        <div class="card-icon add-icon">＋</div>
+        <div class="card-icon ci-red">＋</div>
         <div>
           <div class="card-heading">Register Patient</div>
           <div class="card-sub">New emergency admission</div>
@@ -58,78 +56,65 @@
 
       <div class="form-group">
         <label for="p-id">Patient ID</label>
-        <input type="number" id="p-id" placeholder="Enter unique patient ID" min="1" />
+        <input type="number" id="p-id" placeholder="Enter unique patient ID" min="1"/>
       </div>
-
       <div class="form-group">
         <label for="p-name">Full Name</label>
-        <input type="text" id="p-name" placeholder="Enter patient full name" />
+        <input type="text" id="p-name" placeholder="Enter patient full name"/>
       </div>
-
       <div class="form-row">
         <div class="form-group">
           <label for="p-age">Age</label>
-          <input type="number" id="p-age" placeholder="Age" min="0" max="120" />
+          <input type="number" id="p-age" placeholder="Age" min="0" max="120"/>
         </div>
         <div class="form-group">
           <label for="p-cond">Diagnosis</label>
-          <input type="text" id="p-cond" placeholder="e.g. Fracture" />
+          <input type="text" id="p-cond" placeholder="e.g. Fracture"/>
         </div>
       </div>
 
-      <button class="btn btn-add" onclick="addPatient()">
-        ✚ &nbsp; Register &amp; Admit Patient
-      </button>
-
-      <!-- Status message after registration -->
+      <button class="btn btn-red" onclick="addPatient()">✚ &nbsp;Register &amp; Admit Patient</button>
       <div class="result-box" id="add-result" style="display:none;"></div>
     </section>
 
     <!-- MIDDLE: Live Patient Registry -->
     <section class="card" id="table-section">
       <div class="card-title">
-        <div class="card-icon registry-icon">⊞</div>
+        <div class="card-icon ci-blue">⊞</div>
         <div>
           <div class="card-heading">Patient Registry</div>
-          <div class="card-sub">Live admission records &nbsp;·&nbsp; 10 wards</div>
+          <div class="card-sub">Live admission records · 10 wards</div>
         </div>
         <span class="live-tag">● LIVE</span>
       </div>
-
-      <!-- Ward rows are rendered here by script.js -->
       <div id="table-vis"></div>
-
       <div class="legend">
-        <span class="dot green"></span> Admitted &nbsp;&nbsp;
-        <span class="dot orange"></span> Processing &nbsp;&nbsp;
-        <span class="dot grey"></span> Occupied
+        <span class="dot d-g"></span>Admitted &nbsp;&nbsp;
+        <span class="dot d-o"></span>Processing &nbsp;&nbsp;
+        <span class="dot d-gr"></span>Occupied
       </div>
     </section>
 
-    <!-- RIGHT: Search / Retrieve Patient -->
+    <!-- RIGHT: Search / Update / Delete -->
     <section class="card" id="search-section">
       <div class="card-title">
-        <div class="card-icon search-icon">⌕</div>
+        <div class="card-icon ci-blue">⌕</div>
         <div>
-          <div class="card-heading">Find Patient</div>
-          <div class="card-sub">Retrieve patient record</div>
+          <div class="card-heading">Manage Patient</div>
+          <div class="card-sub">Search · Update · Discharge</div>
         </div>
       </div>
 
+      <!-- Search -->
       <div class="form-group">
         <label for="s-id">Patient ID</label>
         <input type="number" id="s-id" placeholder="Enter patient ID"
-               min="1" onkeydown="if(event.key==='Enter') searchPatient()" />
+               min="1" onkeydown="if(event.key==='Enter') searchPatient()"/>
       </div>
-
-      <button class="btn btn-search" onclick="searchPatient()">
-        ⌕ &nbsp; Retrieve Patient Record
-      </button>
-
-      <!-- Status message after search -->
+      <button class="btn btn-blue" onclick="searchPatient()">⌕ &nbsp;Retrieve Patient Record</button>
       <div class="result-box" id="search-result" style="display:none;"></div>
 
-      <!-- Patient detail card — appears when patient is found -->
+      <!-- Patient detail card -->
       <div class="patient-card" id="patient-card" style="display:none;">
         <div class="pc-top">
           <span class="pc-id" id="pc-id"></span>
@@ -137,28 +122,46 @@
         </div>
         <div class="pc-name" id="pc-name"></div>
         <div class="pc-details">
-          <div class="pc-field">
-            <div class="pc-label">AGE</div>
-            <div class="pc-val" id="pc-age"></div>
-          </div>
-          <div class="pc-field">
-            <div class="pc-label">DIAGNOSIS</div>
-            <div class="pc-val" id="pc-cond"></div>
-          </div>
-          <div class="pc-field">
-            <div class="pc-label">WARD NO.</div>
-            <div class="pc-val" id="pc-slot"></div>
-          </div>
+          <div class="pc-field"><div class="pc-label">AGE</div><div class="pc-val" id="pc-age"></div></div>
+          <div class="pc-field"><div class="pc-label">DIAGNOSIS</div><div class="pc-val" id="pc-cond"></div></div>
+          <div class="pc-field"><div class="pc-label">WARD NO.</div><div class="pc-val" id="pc-slot"></div></div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="action-row">
+          <button class="btn btn-orange" onclick="openUpdate()">✎ &nbsp;Update Record</button>
+          <button class="btn btn-danger" onclick="deletePatient()">✕ &nbsp;Discharge</button>
         </div>
       </div>
-    </section>
 
+      <!-- Update Form — hidden until Edit clicked -->
+      <div class="update-form" id="update-form" style="display:none;">
+        <div class="update-title">Update Patient Record</div>
+        <div class="form-group">
+          <label for="u-name">Full Name</label>
+          <input type="text" id="u-name" placeholder="Leave blank to keep current"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="u-age">Age</label>
+            <input type="number" id="u-age" placeholder="Age" min="0" max="120"/>
+          </div>
+          <div class="form-group">
+            <label for="u-cond">Diagnosis</label>
+            <input type="text" id="u-cond" placeholder="Diagnosis"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <button class="btn btn-orange" onclick="updatePatient()">✔ &nbsp;Save Changes</button>
+          <button class="btn btn-grey"   onclick="closeUpdate()">✕ &nbsp;Cancel</button>
+        </div>
+        <div class="result-box" id="update-result" style="display:none;"></div>
+      </div>
+
+    </section>
   </main>
 
   <footer></footer>
-
-  <!-- script.js loaded last so all elements exist before JS runs -->
   <script src="script.js"></script>
-
 </body>
 </html>
